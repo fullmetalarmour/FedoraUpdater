@@ -41,13 +41,27 @@ main = do
         firmware <- new Gtk.Button
             [ #label := "Update Firmware" ]
 
-        on fedora #clicked updateFedora
-        on flatpak #clicked updateFlatpak
-        on firmware #clicked updateFirmware
+        autoClose <- new Gtk.CheckButton
+            [ #label := "Automatically close terminal when finished"
+            , #active := False
+            ]
+
+        on fedora #clicked $ do
+            close <- #getActive autoClose
+            updateFedora close
+
+        on flatpak #clicked $ do
+            close <- #getActive autoClose
+            updateFlatpak close
+
+        on firmware #clicked $ do
+            close <- #getActive autoClose
+            updateFirmware close
 
         #append layout fedora
         #append layout flatpak
         #append layout firmware
+        #append layout autoClose
 
         #setChild window (Just layout)
         #present window

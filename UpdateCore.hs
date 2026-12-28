@@ -7,18 +7,23 @@ module UpdateCore
 import System.Process (spawnProcess)
 import Control.Monad (void)
 
-updateFedora :: IO ()
-updateFedora =
-    terminal ["sudo", "dnf", "upgrade", "--refresh"]
+updateFedora :: Bool -> IO ()
+updateFedora autoClose =
+    terminal autoClose ["sudo", "dnf", "upgrade", "--refresh"]
 
-updateFlatpak :: IO ()
-updateFlatpak =
-    terminal ["flatpak", "update"]
+updateFlatpak :: Bool -> IO ()
+updateFlatpak autoClose =
+    terminal autoClose ["flatpak", "update"]
 
-updateFirmware :: IO ()
-updateFirmware =
-    terminal ["fwupdmgr", "update"]
+updateFirmware :: Bool -> IO ()
+updateFirmware autoClose =
+    terminal autoClose ["fwupdmgr", "update"]
 
-terminal :: [String] -> IO ()
-terminal command =
-    void (spawnProcess "alacritty" (["--hold", "-e"] ++ command))
+terminal :: Bool -> [String] -> IO ()
+terminal autoClose command =
+    void (spawnProcess "alacritty" (options ++ command))
+    where
+        options =
+            if autoClose
+                then ["-e"]
+                else ["--hold", "-e"]

@@ -16,6 +16,13 @@ FedoraUpdater provides a simple graphical interface for native Linux update tool
 - Interactive terminal output through Alacritty.
 - Modular Haskell architecture.
 - Native package management commands.
+- Optional automatic terminal closing after update operations.
+
+## Terminal Behavior
+
+Automatic terminal closing is disabled by default.
+When enabled, the terminal closes after the update
+command exits, including unsuccessful operations.
 
 ## Philosophy
 
@@ -66,7 +73,7 @@ The project separates its graphical interface from its underlying update functio
 
 ## Development status
 
-Version 0.1.0 — Early development.
+Version 0.2.0 — Early development.
 
 The application has been successfully compiled and graphically launched on Arch Linux. Native Fedora update operations have not yet been verified.
 
