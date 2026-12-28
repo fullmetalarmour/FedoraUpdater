@@ -1,0 +1,22 @@
+# Haskell compilation files
+*.hi
+*.o
+*.dyn_hi
+*.dyn_o
+
+# Compiled executable
+/fedora-updater
+
+# Cabal build files
+dist/
+dist-newstyle/
+.ghc.environment.*
+
+# AppImage packaging
+*.AppImage
+*.AppDir/
+
+# Vim temporary files
+*.swp
+*.swo
+*~
