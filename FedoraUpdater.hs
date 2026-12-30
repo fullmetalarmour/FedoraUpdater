@@ -5,6 +5,8 @@
 module Main where
 
 import qualified GI.Gtk as Gtk
+import qualified GI.Gio as Gio
+import qualified Data.Text as T
 import Data.GI.Base
 import Control.Monad (void)
 import UpdateCore
@@ -79,6 +81,66 @@ main = do
             close <- #getActive autoClose
             updateFirmware close
 
+        -- Register menu actions
+        addAction app "quit" $
+            #quit app
+
+        addAction app "update-fedora" $ do
+            close <- #getActive autoClose
+            updateFedora close
+
+        addAction app "update-flatpak" $ do
+            close <- #getActive autoClose
+            updateFlatpak close
+
+        addAction app "update-firmware" $ do
+            close <- #getActive autoClose
+            updateFirmware close
+
+        addAction app "toggle-auto-close" $ do
+            active <- #getActive autoClose
+            #setActive autoClose (not active)
+
+        addAction app "about" $ do
+            dialog <- new Gtk.AboutDialog
+                [ #programName := "FedoraUpdater"
+                , #version := "0.3.0-dev"
+                , #comments := "Graphical update manager for Fedora Linux"
+                , #website := "https://gitlab.com/fullmetalarmour/fedoraupdater"
+                , #transientFor := window
+                , #modal := True
+                ]
+
+            #present dialog
+
+        -- Traditional menu bar
+        menuModel <- Gio.menuNew
+
+        fileMenu <- Gio.menuNew
+        #append fileMenu (Just "Quit") (Just "app.quit")
+
+        updatesMenu <- Gio.menuNew
+        #append updatesMenu (Just "Update Fedora") (Just "app.update-fedora")
+        #append updatesMenu (Just "Update Flatpak") (Just "app.update-flatpak")
+        #append updatesMenu (Just "Update Firmware") (Just "app.update-firmware")
+
+        settingsMenu <- Gio.menuNew
+        #append settingsMenu
+            (Just "Toggle automatic terminal closing")
+            (Just "app.toggle-auto-close")
+
+        helpMenu <- Gio.menuNew
+        #append helpMenu
+            (Just "About FedoraUpdater")
+            (Just "app.about")
+
+        #appendSubmenu menuModel (Just "File") fileMenu
+        #appendSubmenu menuModel (Just "Updates") updatesMenu
+        #appendSubmenu menuModel (Just "Settings") settingsMenu
+        #appendSubmenu menuModel (Just "Help") helpMenu
+
+        menuBar <- Gtk.popoverMenuBarNewFromModel (Just menuModel)
+
         -- Populate content area
         #append content heading
         #append content fedora
@@ -113,6 +175,7 @@ main = do
         #append statusBar version
 
         -- Assemble main window
+        #append root menuBar
         #append root content
         #append root separator
         #append root statusBar
@@ -122,3 +185,11 @@ main = do
 
     void (#run app Nothing)
 
+addAction :: Gtk.Application -> String -> IO () -> IO ()
+addAction app name handler = do
+    action <- Gio.simpleActionNew (T.pack name) Nothing
+
+    _ <- on action #activate $ \_ ->
+        handler
+
+    #addAction app action
