@@ -55,13 +55,22 @@ main = do
 
         -- Update buttons
         fedora <- new Gtk.Button
-            [ #label := "Update Fedora" ]
+            [ #label := "Update Fedora"
+            , #halign := Gtk.AlignStart
+            , #widthRequest := 300
+            ]
 
         flatpak <- new Gtk.Button
-            [ #label := "Update Flatpak" ]
+            [ #label := "Update Flatpak"
+            , #halign := Gtk.AlignStart
+            , #widthRequest := 300
+            ]
 
         firmware <- new Gtk.Button
-            [ #label := "Update Firmware" ]
+            [ #label := "Update Firmware"
+            , #halign := Gtk.AlignStart
+            , #widthRequest := 300
+            ]
 
         autoClose <- new Gtk.CheckButton
             [ #label := "Automatically close terminal when finished"
