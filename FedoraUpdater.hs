@@ -113,7 +113,7 @@ main = do
         addAction app "about" $ do
             dialog <- new Gtk.AboutDialog
                 [ #programName := "FedoraUpdater"
-                , #version := "0.3.0-dev"
+                , #version := "0.3.0"
                 , #comments := "Graphical update manager for Fedora Linux"
                 , #website := "https://gitlab.com/fullmetalarmour/fedoraupdater"
                 , #transientFor := window
@@ -216,7 +216,7 @@ main = do
             ]
 
         version <- new Gtk.Label
-            [ #label := "FedoraUpdater 0.3.0-dev" ]
+            [ #label := "FedoraUpdater 0.3.0" ]
 
         #append statusBar status
         #append statusBar version

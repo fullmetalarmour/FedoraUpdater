@@ -14,6 +14,11 @@ FedoraUpdater provides a simple graphical interface for native Linux update tool
 - Flatpak application updates.
 - Firmware updates using fwupd.
 - Interactive terminal output through Alacritty.
+- Traditional desktop-style menu bar.
+- Icon-based toolbar.
+- Compact and organized graphical interface.
+- Status bar with application version information.
+- Native light and dark theme support.
 - Modular Haskell architecture.
 - Native package management commands.
 - Optional automatic terminal closing after update operations.
@@ -46,8 +51,10 @@ The project separates its graphical interface from its underlying update functio
 
 - GHC
 - Haskell gi-gtk4 bindings
+- Haskell gi-gio bindings
 - Haskell gi-base bindings (haskell-gi-base)
 - Haskell process library
+- Haskell text library
 - GTK4
 
 ### Runtime dependencies
@@ -73,18 +80,32 @@ The project separates its graphical interface from its underlying update functio
 
 ## Development status
 
-Version 0.2.0 — Early development.
+Version 0.3.0 — Active development.
 
-The application has been successfully compiled and graphically launched on Arch Linux. Native Fedora update operations have not yet been verified.
+This version introduces a redesigned graphical interface featuring a traditional menu bar, an icon-based toolbar and a status bar.
+
+The application has been successfully compiled and launched on Arch Linux, openSUSE Tumbleweed and Fedora during development.
+
+Version 0.3.0 has been tested natively on Fedora 44 KDE Plasma, including Fedora system, Flatpak and firmware update operations.
+
+Light and dark theme compatibility has also been tested.
 
 ## Roadmap
 
-- Native Fedora testing.
+- Integrated terminal interface.
 - Runtime dependency detection.
 - Graphical error handling.
 - Protection against simultaneous update operations.
+- Continued RPM packaging and distribution.
 - AppImage distribution.
 - Further development of reusable update functionality.
+
+## Source repositories
+
+FedoraUpdater is available on both GitLab and GitHub.
+
+- [GitLab — Primary repository](https://gitlab.com/fullmetalarmour/fedoraupdater)
+- [GitHub — Secondary repository](https://github.com/fullmetalarmour/FedoraUpdater)
 
 ## License
 
