@@ -141,6 +141,44 @@ main = do
 
         menuBar <- Gtk.popoverMenuBarNewFromModel (Just menuModel)
 
+        -- Main toolbar
+        toolbar <- new Gtk.Box
+            [ #orientation := Gtk.OrientationHorizontal
+            , #spacing := 6
+            , #marginTop := 6
+            , #marginBottom := 6
+            , #marginStart := 10
+            , #marginEnd := 10
+            ]
+
+        fedoraTool <- createToolbarButton
+            "Fedora"
+            "system-software-update"
+            "app.update-fedora"
+
+        flatpakTool <- createToolbarButton
+            "Flatpak"
+            "package-x-generic"
+            "app.update-flatpak"
+
+        firmwareTool <- createToolbarButton
+            "Firmware"
+            "computer"
+            "app.update-firmware"
+
+        settingsTool <- createToolbarButton
+            "Settings"
+            "preferences-system"
+            "app.toggle-auto-close"
+
+        #append toolbar fedoraTool
+        #append toolbar flatpakTool
+        #append toolbar firmwareTool
+        #append toolbar settingsTool
+
+        toolbarSeparator <- new Gtk.Separator
+            [ #orientation := Gtk.OrientationHorizontal ]
+
         -- Populate content area
         #append content heading
         #append content fedora
@@ -176,6 +214,8 @@ main = do
 
         -- Assemble main window
         #append root menuBar
+        #append root toolbar
+        #append root toolbarSeparator
         #append root content
         #append root separator
         #append root statusBar
@@ -193,3 +233,32 @@ addAction app name handler = do
         handler
 
     #addAction app action
+
+createToolbarButton :: T.Text -> T.Text -> T.Text -> IO Gtk.Button
+createToolbarButton label iconName actionName = do
+    button <- new Gtk.Button
+        [ #actionName := actionName ]
+
+    layout <- new Gtk.Box
+        [ #orientation := Gtk.OrientationVertical
+        , #spacing := 4
+        , #marginTop := 4
+        , #marginBottom := 4
+        , #marginStart := 8
+        , #marginEnd := 8
+        ]
+
+    image <- Gtk.imageNewFromIconName (Just iconName)
+
+    #setPixelSize image 24
+
+    caption <- new Gtk.Label
+        [ #label := label ]
+
+    #append layout image
+    #append layout caption
+
+    #setChild button (Just layout)
+    #addCssClass button "flat"
+
+    return button
